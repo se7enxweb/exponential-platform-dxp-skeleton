@@ -64,9 +64,6 @@
             "@auto-scripts"
         ]
     },
-    "conflict": {
-        "symfony/symfony": "*"
-    },
     "minimum-stability": "dev",
     "prefer-stable": true,
     "extra": {
