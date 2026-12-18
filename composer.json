@@ -2,9 +2,9 @@
     "name": "se7enxweb/exponential-platform-dxp-skeleton",
     "type": "project",
     "license": "(GPL-2.0-or-later or proprietary)",
-    "description": "A project skeleton for installing 7x Exponential Platform DXP 6.0 (Open Source) on Symfony 8",
+    "description": "A project skeleton for installing 7x Exponential Platform DXP 6.0 (Open Source) on Symfony 8 (PHP 8.4 to 8.7)",
     "require": {
-        "php": ">=8.4",
+        "php": ">=8.4.1",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-gd": "*",
@@ -27,6 +27,7 @@
     "config": {
         "allow-plugins": {
             "ibexa/post-install": true,
+            "se7enxweb/post-install": true,
             "symfony/flex": true,
             "symfony/runtime": true,
             "*": false

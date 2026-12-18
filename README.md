@@ -13,9 +13,9 @@
 > composer create-project se7enxweb/exponential-platform-dxp-skeleton my-project 6.x-dev
 > ```
 >
-> The 6.x line targets **PHP 8.4 to 8.6**. While the 6.0 metapackage still requires upstream 6.0 packages, they need PHP 8.5, and the install tests run on PHP 8.5 and 8.6; PHP 8.4 joins them with the forks that support it. Exponential Layouts is not added on this line yet (no Symfony 8 release), and the project installs with `ibexa:install` until the forks add `exponential:install`. The rest of this README describes the v5 skeleton and applies to 6.x where it does not name a version.
+> The 6.x line supports **PHP 8.4 to 8.7** (8.4.1 or later) and needs **Node.js 24.11** or later for the asset build. The 6.0 metapackage requires the se7enxweb 6.x forks of the Platform packages; every pull request installs a project on PHP 8.4, 8.5 and 8.6 (SQLite and MariaDB) and checks the front page and the admin sign-in. Exponential Layouts is not added on this line yet (no Symfony 8 release), and the project installs with `ibexa:install` until the forks add `exponential:install`. The rest of this README describes the v5 skeleton and applies to 6.x where it does not name a version.
 
-> **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS). The **5.x** skeleton runs on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6**; this **6.x** skeleton runs on **Symfony 8** with **PHP 8.4 to 8.6**.
+> **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS). The **5.x** skeleton runs on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6**; this **6.x** skeleton runs on **Symfony 8** with **PHP 8.4 to 8.7**.
 
 This is a website skeleton for Exponential Platform DXP (Stable; Platform v5; Open Source). No LegacyBridge, no classic legacy kernel — just the clean, forward-only Symfony 7.4 LTS new stack running the full Exponential Platform v5 OSS DXP content engine.
 
