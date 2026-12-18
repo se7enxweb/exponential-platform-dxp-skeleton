@@ -1,13 +1,21 @@
-# Exponential Platform DXP v5 (Stable; Platform v5; Open Source; Starter Skeleton)
+# Exponential Platform DXP 6 (Development; Platform 6.0; Open Source; Starter Skeleton, 6.x line)
 
-[![PHP](https://img.shields.io/badge/PHP-8.3%20→%208.6-8892BF?logo=php&logoColor=white)](https://php.net)
-[![Symfony](https://img.shields.io/badge/Symfony-7.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
-[![Platform](https://img.shields.io/badge/Platform-5.0%20OSS-orange)](https://github.com/se7enxweb)
+[![PHP](https://img.shields.io/badge/PHP-8.4%20→%208.6-8892BF?logo=php&logoColor=white)](https://php.net)
+[![Symfony](https://img.shields.io/badge/Symfony-8-000000?logo=symfony&logoColor=white)](https://symfony.com)
+[![Platform](https://img.shields.io/badge/Platform-6.0%20OSS-orange)](https://github.com/se7enxweb)
 [![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![GitHub issues](https://img.shields.io/github/issues/se7enxweb/exponential-platform-dxp-skeleton)](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/issues)
 [![GitHub stars](https://img.shields.io/github/stars/se7enxweb/exponential-platform-dxp-skeleton?style=social)](https://github.com/se7enxweb/exponential-platform-dxp-skeleton)
 
-> **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS) built on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6**. This is the **DXP v5 Starter Skeleton** — the ready-to-deploy project template for Exponential Platform DXP v5.
+> **This is the 6.x line of the skeleton.** It creates a project on **Symfony 8** with `se7enxweb/exponential-platform-dxp` **6.0** (`6.0.x-dev`). The stable Platform v5 skeleton (Symfony 7.4 LTS) is the [`5.x` branch](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x).
+>
+> ```bash
+> composer create-project se7enxweb/exponential-platform-dxp-skeleton my-project 6.x-dev
+> ```
+>
+> The 6.x line targets **PHP 8.4 to 8.6**. While the 6.0 metapackage still requires upstream 6.0 packages, they need PHP 8.5, and the install tests run on PHP 8.5 and 8.6; PHP 8.4 joins them with the forks that support it. Exponential Layouts is not added on this line yet (no Symfony 8 release), and the project installs with `ibexa:install` until the forks add `exponential:install`. The rest of this README describes the v5 skeleton and applies to 6.x where it does not name a version.
+
+> **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS). The **5.x** skeleton runs on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6**; this **6.x** skeleton runs on **Symfony 8** with **PHP 8.4 to 8.6**.
 
 This is a website skeleton for Exponential Platform DXP (Stable; Platform v5; Open Source). No LegacyBridge, no classic legacy kernel — just the clean, forward-only Symfony 7.4 LTS new stack running the full Exponential Platform v5 OSS DXP content engine.
 
@@ -395,7 +403,7 @@ Getting started as a contributor:
 3. Install the full dev stack per [INSTALL.md](INSTALL.md) (`APP_ENV=dev`)
 4. Make your changes — follow coding standards in `CONTRIBUTING.md`
 5. Test with `php bin/phpunit` and verify no regressions
-6. Push your branch and open a Pull Request against the `5.x` branch
+6. Push your branch and open a Pull Request against the `5.x` branch (Platform v5) or the `6.x` branch (Platform 6.0)
 7. Participate in the review — maintainers will give feedback promptly
 
 Bug reports, feature requests, and discussion are all welcome via the [issue tracker](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/issues) and [GitHub Discussions](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/discussions).
