@@ -395,7 +395,7 @@ Getting started as a contributor:
 3. Install the full dev stack per [INSTALL.md](INSTALL.md) (`APP_ENV=dev`)
 4. Make your changes — follow coding standards in `CONTRIBUTING.md`
 5. Test with `php bin/phpunit` and verify no regressions
-6. Push your branch and open a Pull Request against the `master` branch
+6. Push your branch and open a Pull Request against the `5.x` branch
 7. Participate in the review — maintainers will give feedback promptly
 
 Bug reports, feature requests, and discussion are all welcome via the [issue tracker](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/issues) and [GitHub Discussions](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/discussions).

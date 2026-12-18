@@ -11,7 +11,7 @@ on:
     pull_request:
     push:
         branches:
-            - master
+            - "5.x"
             - main
             - '4.6'
     workflow_dispatch:
@@ -88,7 +88,12 @@ jobs:
             - name: Create the project (composer create-project)
               run: |
                   name=$(jq -r .name package/composer.json)
-                  version=$(jq -r '(.extra["branch-alias"] // {}) | keys[0] // "dev-master"' package/composer.json)
+                  version=$(jq -r '(.extra["branch-alias"] // {}) | keys[0] // empty' package/composer.json)
+                  if [ -z "$version" ]; then
+                      # A line branch named N.x (5.x, 6.x) installs as N.x-dev without a branch alias.
+                      line="${GITHUB_BASE_REF:-$GITHUB_REF_NAME}"
+                      case "$line" in [0-9]*.x) version="${line}-dev" ;; *) version="dev-${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" ;; esac
+                  fi
                   repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
                          '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
                   echo "Creating ${name}:${version} from the checkout"

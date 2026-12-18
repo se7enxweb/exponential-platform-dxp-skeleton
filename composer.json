@@ -15,7 +15,7 @@
         "ext-intl": "*",
         "ext-mbstring": "*",
         "nyholm/psr7": "^1.0",
-        "se7enxweb/exponential-platform-dxp": "dev-master",
+        "se7enxweb/exponential-platform-dxp": "5.x-dev",
         "se7enxweb/rest": "^5.0.11.0",
         "symfony/flex": "^2",
         "symfony/runtime": "^7.3"
@@ -83,9 +83,6 @@
                 "flex://defaults"
             ],
             "docker": false
-        },
-        "branch-alias": {
-            "dev-master": "5.0.x-dev"
         }
     }
 }
