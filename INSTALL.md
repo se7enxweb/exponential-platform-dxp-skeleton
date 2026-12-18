@@ -1,7 +1,7 @@
 # Exponential Platform DXP v5 (Platform v5; Open Source; Starter Skeleton)
 ## Installation & Operations Guide
 
-> **Platform v5 DXP** is the standard single-kernel release of Exponential Platform DXP. It runs the **Exponential Platform v5 OSS** new-stack kernel on **Symfony 7.4 LTS** with **PHP 8.3+**.
+> **Platform v5 DXP** is the standard single-kernel release of Exponential Platform DXP. It runs the **Exponential Platform v5 OSS** new-stack kernel on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6**.
 >
 > This guide uses numbered **Git Save Points** throughout. Commit at each one so you can return to any working checkpoint without redoing completed work.
 >
@@ -70,7 +70,7 @@
 
 ### PHP
 
-- **PHP 8.3+** (PHP 8.3 or 8.5 strongly recommended)
+- **PHP 8.3 to 8.6** (PHP 8.4 or later needed for Exponential Layouts)
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions (usually bundled with PHP; verify with `php -m | grep -i sqlite`)
 - `memory_limit` ≥ 256M (512M recommended) — set in `php.ini` or `.htaccess`; restart the web server after changes

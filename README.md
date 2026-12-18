@@ -1,13 +1,13 @@
 # Exponential Platform DXP v5 (Stable; Platform v5; Open Source; Starter Skeleton)
 
-[![PHP](https://img.shields.io/badge/PHP-8.3%2B-8892BF?logo=php&logoColor=white)](https://php.net)
+[![PHP](https://img.shields.io/badge/PHP-8.3%20→%208.6-8892BF?logo=php&logoColor=white)](https://php.net)
 [![Symfony](https://img.shields.io/badge/Symfony-7.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
 [![Platform](https://img.shields.io/badge/Platform-5.0%20OSS-orange)](https://github.com/se7enxweb)
 [![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 [![GitHub issues](https://img.shields.io/github/issues/se7enxweb/exponential-platform-dxp-skeleton)](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/issues)
 [![GitHub stars](https://img.shields.io/github/stars/se7enxweb/exponential-platform-dxp-skeleton?style=social)](https://github.com/se7enxweb/exponential-platform-dxp-skeleton)
 
-> **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS) built on **Symfony 7.4 LTS** with **PHP 8.3+**. This is the **DXP v5 Starter Skeleton** — the ready-to-deploy project template for Exponential Platform DXP v5.
+> **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS) built on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6**. This is the **DXP v5 Starter Skeleton** — the ready-to-deploy project template for Exponential Platform DXP v5.
 
 This is a website skeleton for Exponential Platform DXP (Stable; Platform v5; Open Source). No LegacyBridge, no classic legacy kernel — just the clean, forward-only Symfony 7.4 LTS new stack running the full Exponential Platform v5 OSS DXP content engine.
 
@@ -44,12 +44,12 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 ## Exponential Platform DXP Project Status
 
-**Exponential Platform DXP has made it beyond its end of life in 2021 and survived. The Platform v5 (5.0.x) release line is the new-stack, forward-only release targeting Symfony 7.4 LTS and PHP 8.3+.**
+**Exponential Platform DXP has made it beyond its end of life in 2021 and survived. The Platform v5 (5.0.x) release line is the new-stack, forward-only release targeting Symfony 7.4 LTS and PHP 8.3 to 8.6.**
 
-The platform is under active development and targeted improvement. The **5.0.x (Platform v5)** release series is the current active development branch. This is the pure single-kernel release and the first major version series to run exclusively on Symfony 7.4 LTS with full PHP 8.3+ support. Ongoing work focuses on:
+The platform is under active development and targeted improvement. The **5.0.x (Platform v5)** release series is the current active development branch. This is the pure single-kernel release and the first major version series to run exclusively on Symfony 7.4 LTS with full PHP 8.3 to 8.6 support. Ongoing work focuses on:
 
 - Symfony 7.4 LTS new-stack kernel development and stabilisation
-- PHP 8.3 and 8.5 full compatibility and testing
+- PHP 8.3 to 8.6 compatibility: every pull request installs a project on PHP 8.3, 8.4, 8.5 and 8.6 (SQLite and MariaDB) and checks the front page and the admin login
 - REST API v2, GraphQL, and JWT authentication on Symfony 7.4 LTS
 - Dependency upgrades across Composer and Yarn package ecosystems
 - Security patches and vulnerability triage
@@ -87,7 +87,7 @@ The Platform v5 architecture is straightforward: one Symfony application, one ke
 
 ### Recent Improvements to Exponential Platform DXP
 
-Exponential Platform DXP v5 (5.0.x) releases run the Exponential Platform v5 OSS new-stack kernel on **Symfony 7.4 LTS** with **PHP 8.3+** — delivering the modern DXP experience on a fully supported, long-term-stable runtime.
+Exponential Platform DXP v5 (5.0.x) releases run the Exponential Platform v5 OSS new-stack kernel on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6** — delivering the modern DXP experience on a fully supported, long-term-stable runtime.
 
 ### What Does Exponential Platform DXP Provide for End Users Building Websites?
 
@@ -103,7 +103,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 
 | Component | Value |
 |---|---|
-| Language | PHP 8.3+ |
+| Language | PHP 8.3 to 8.6 |
 | Framework | Symfony 7.4 LTS |
 | CMS Core | Exponential Platform v5 OSS |
 | ORM / DBAL | Doctrine ORM 2.x + DBAL 3.x |
@@ -121,7 +121,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 
 ## Requirements
 
-- PHP 8.3+ (PHP 8.3 or 8.5 recommended)
+- PHP 8.3 to 8.6 (PHP 8.4 or later needed for Exponential Layouts)
 - A web server: Apache 2.4 or Nginx 1.18+
 - A database server: MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, or SQLite 3.35+ (dev/testing)
 - Composer 2.x
