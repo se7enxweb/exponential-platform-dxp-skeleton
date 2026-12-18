@@ -2,9 +2,9 @@
     "name": "se7enxweb/exponential-platform-dxp-skeleton",
     "type": "project",
     "license": "(GPL-2.0-or-later or proprietary)",
-    "description": "A project skeleton for installing 7x Exponential Platform DXP (Open Source) on PHP 8.3 to 8.6",
+    "description": "A project skeleton for installing 7x Exponential Platform DXP 6.0 (Open Source) on Symfony 8",
     "require": {
-        "php": ">=8.3",
+        "php": ">=8.4",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-gd": "*",
@@ -15,15 +15,14 @@
         "ext-intl": "*",
         "ext-mbstring": "*",
         "nyholm/psr7": "^1.0",
-        "se7enxweb/exponential-platform-dxp": "5.x-dev",
-        "se7enxweb/rest": "^5.0.11.0",
+        "se7enxweb/exponential-platform-dxp": "6.0.x-dev",
         "symfony/flex": "^2",
-        "symfony/runtime": "^7.3"
+        "symfony/runtime": "^8.1"
     },
     "require-dev": {
-        "symfony/debug-bundle": "^7.3",
-        "symfony/stopwatch": "^7.3",
-        "symfony/web-profiler-bundle": "^7.3"
+        "symfony/debug-bundle": "^8.1",
+        "symfony/stopwatch": "^8.1",
+        "symfony/web-profiler-bundle": "^8.1"
     },
     "config": {
         "allow-plugins": {
@@ -58,9 +57,6 @@
             "cache:clear": "symfony-cmd",
             "assets:install --symlink --relative %PUBLIC_DIR%": "symfony-cmd"
         },
-        "post-create-project-cmd": [
-            "@php bin/add-netgen-layouts"
-        ],
         "post-install-cmd": [
             "@auto-scripts"
         ],
@@ -72,11 +68,11 @@
         "symfony/symfony": "*"
     },
     "minimum-stability": "dev",
-    "prefer-stable": false,
+    "prefer-stable": true,
     "extra": {
         "symfony": {
             "allow-contrib": true,
-            "require": "^7.3",
+            "require": "^8.1",
             "endpoint": [
                 "https://api.github.com/repos/ibexa/recipes/contents/index.json?ref=flex/main",
                 "https://api.github.com/repos/se7enxweb/sevenx-recipes/contents/index.json?ref=master",
