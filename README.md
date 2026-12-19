@@ -58,7 +58,7 @@ Active work on this line:
 New feature work for Exponential Platform DXP goes to the current line, DXP v3.0. Other lines:
 
 - [`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x): Exponential Platform DXP v3.0 (skeleton 3.0.0.x), 7x Synergy 8.2 (Symfony 8), PHP 8.4 to 8.7 (tested to 8.6). Current line.
-- [`4.6`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/4.6): Exponential Platform DXP 4.6 (skeleton 0.0.0.x), 7x Synergy 5.4 (Symfony 5.4 LTS), PHP 8.0 to 8.7 (tested to 8.6). Maintained.
+- [`4.6`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/4.6): Exponential Platform DXP 4.6 (skeleton 0.0.0.x), 7x Synergy 5.4 (Symfony 5.4 LTS), PHP 7.4 to 8.7 (tested to 8.6). Maintained.
 - [exponential-platform-dxp-starter](https://github.com/se7enxweb/exponential-platform-dxp-starter): the ready-to-run built copy of a project, [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) for DXP v3.0 and [`main`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/main) for DXP 5.
 
 ---
