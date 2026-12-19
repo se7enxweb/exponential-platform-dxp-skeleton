@@ -44,14 +44,14 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 ## Exponential Platform DXP Project Status
 
-**Maintained line: Exponential Platform DXP 5 (skeleton 2.0.0.x, branch `5.x`).** Projects created from this branch require `se7enxweb/exponential-platform-dxp` 5.x (DXP 5, releases v0.0.0.x) with the Platform core 5.1 line, and run on 7x Synergy 7.4 (Symfony 7.4 LTS), which the skeleton requires instead of the `symfony/*` packages it replaces, with PHP 8.3 to 8.7 (tested to 8.6). On PHP 8.4 and later, `composer create-project` also adds Exponential Layouts.
+**Maintained line: Exponential Platform DXP 5 (skeleton 2.0.0.x, branch `5.x`).** Projects created from this branch require `se7enxweb/exponential-platform-dxp` 5.x (DXP 5, releases v0.0.0.x) with the Platform core 5.1 line, and run on 7x Synergy 7.4 (Symfony 7.4 LTS), which the skeleton requires instead of the `symfony/*` packages it replaces, with PHP 8.3 to 8.7 (tested to 8.6). On PHP 8.4 and later, `composer create-project` also adds Exponential Platform Layouts.
 
 **What every pull request proves:** the install tests create a project from this branch with `composer create-project`, install it with the project's install command on SQLite, MariaDB and PostgreSQL 17 with PHP 8.3, 8.4, 8.5 and 8.6, serve it with PHP's built-in server, check that the front page and the admin login answer HTTP 200, and sign in as the administrator in Chromium. No job is allowed to fail, except one more job on the PHP 8.7 nightly build, which is not released yet. Every pushed tag also runs the browser tests on SQLite.
 
 Active work on this line:
 
 - Security fixes and dependency updates through the se7enxweb package forks, with every advisory that does not reach a project recorded and explained
-- The Platform core 5.1 line and Exponential Layouts updates
+- The Platform core 5.1 line and Exponential Platform Layouts updates
 - PHP 8.3 to 8.7 compatibility (8.3 to 8.6 proven on every pull request)
 - Documentation and developer experience
 
@@ -127,7 +127,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 
 ## Requirements
 
-- PHP 8.3 to 8.7, tested to 8.6 (PHP 8.4 or later needed for Exponential Layouts)
+- PHP 8.3 to 8.7, tested to 8.6 (PHP 8.4 or later needed for Exponential Platform Layouts)
 - A web server: Apache 2.4 or Nginx 1.18+
 - A database server: MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, or SQLite 3.35+ (dev/testing)
 - Composer 2.x
