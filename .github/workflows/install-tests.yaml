@@ -16,8 +16,8 @@ on:
             - '4.6'
     workflow_dispatch:
         inputs:
-            dxp-version:
-                description: 'se7enxweb/exponential-platform-dxp constraint to install instead of the one in composer.json (for example "dev-6.0-exponential-name as 6.0.x-dev")'
+            dxp-branch:
+                description: 'Branch of se7enxweb/exponential-platform-dxp to install as 6.0.x-dev instead of the published 6.0 (for example a pull request branch)'
                 required: false
                 default: ''
 
@@ -97,7 +97,7 @@ jobs:
 
             - name: Create the project (composer create-project)
               env:
-                  DXP_VERSION: ${{ inputs.dxp-version }}
+                  DXP_BRANCH: ${{ inputs.dxp-branch }}
               run: |
                   name=$(jq -r .name package/composer.json)
                   version=$(jq -r '(.extra["branch-alias"] // {}) | keys[0] // empty' package/composer.json)
@@ -109,11 +109,17 @@ jobs:
                   repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
                          '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
                   echo "Creating ${name}:${version} from the checkout"
-                  if [ -n "$DXP_VERSION" ]; then
-                      # A manual run can try another line of the metapackage before it is merged.
+                  if [ -n "$DXP_BRANCH" ]; then
+                      # A manual run can try a branch of the metapackage before it is merged. It is installed
+                      # from a checkout under the version the skeleton requires, so Symfony Flex picks the
+                      # same recipe slot as for the published 6.0 line.
+                      git clone --quiet --depth 1 --branch "$DXP_BRANCH" https://github.com/se7enxweb/exponential-platform-dxp.git "$GITHUB_WORKSPACE/dxp"
                       composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-install
                       cd project
-                      composer require --no-update "se7enxweb/exponential-platform-dxp:${DXP_VERSION}"
+                      dxp_version=$(jq -r '.require["se7enxweb/exponential-platform-dxp"]' composer.json)
+                      composer config repositories.dxp "$(jq -nc --arg url "$GITHUB_WORKSPACE/dxp" --arg v "$dxp_version" \
+                          '{type: "path", url: $url, options: {symlink: false, versions: {"se7enxweb/exponential-platform-dxp": $v}}}')"
+                      echo "Installing se7enxweb/exponential-platform-dxp ${DXP_BRANCH} as ${dxp_version}"
                       composer install --no-progress
                   else
                       composer create-project "$name" project "$version" --repository="$repo" --no-progress
