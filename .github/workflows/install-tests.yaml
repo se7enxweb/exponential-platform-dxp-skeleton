@@ -81,6 +81,12 @@ jobs:
                   # The 6.0 frontend build (CKEditor 5 dev utils) needs Node.js 24.
                   node-version: '24'
 
+            # Third-party packages do not list PHP 8.7 yet: the nightly job ignores the upper bound of
+            # their PHP requirement (only that; security blocking and the lower bounds stay).
+            - name: PHP 8.7 nightly ignores the upper PHP bound of dependencies
+              if: matrix.nightly == true
+              run: echo 'COMPOSER_IGNORE_PLATFORM_REQ=php+' >> "$GITHUB_ENV"
+
             - name: Composer authentication
               run: composer config -g github-oauth.github.com "${{ github.token }}"
 
