@@ -17,7 +17,7 @@
 
 > **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS). The **5.x** skeleton runs on **Symfony 7.4 LTS** with **PHP 8.3 to 8.6**; this **6.x** skeleton runs on **7x Synergy 8.x** (Symfony 8) with **PHP 8.4 to 8.7**.
 
-This is a website skeleton for Exponential Platform DXP (Stable; Platform v5; Open Source). No LegacyBridge, no classic legacy kernel — just the clean, forward-only Symfony 7.4 LTS new stack running the full Exponential Platform v5 OSS DXP content engine.
+This is a website skeleton for Exponential Platform DXP v3.0 (Platform 6.0; Open Source). No LegacyBridge, no classic legacy kernel — the Symfony 8 new stack on 7x Synergy 8, running the Exponential Platform 6.0 OSS content engine.
 
 ---
 
@@ -52,16 +52,22 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 ## Exponential Platform DXP Project Status
 
-**Exponential Platform DXP has made it beyond its end of life in 2021 and survived. The Platform v5 (5.0.x) release line is the new-stack, forward-only release targeting Symfony 7.4 LTS and PHP 8.3 to 8.6.**
+**Current line: Exponential Platform DXP v3.0 (skeleton 3.0.0.x, branch `6.x`).** Projects created from this branch require `se7enxweb/exponential-platform-dxp` ~6.0.0.1, the Platform 6.0 OSS sources with the se7enxweb 6.x packages, and run on 7x Synergy 8 (Symfony 8) with PHP 8.4 to 8.7. The first release of this line is [v3.0.0.0](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/releases/tag/v3.0.0.0).
 
-The platform is under active development and targeted improvement. The **5.0.x (Platform v5)** release series is the current active development branch. This is the pure single-kernel release and the first major version series to run exclusively on Symfony 7.4 LTS with full PHP 8.3 to 8.6 support. Ongoing work focuses on:
+**What every pull request proves:** the install tests create a project from this branch with `composer create-project`, install it with the project's install command on SQLite and on MariaDB with PHP 8.4, 8.5 and 8.6, serve it with PHP's built-in server, check that the front page and the admin login answer HTTP 200, and sign in as the administrator in Chromium. No job is allowed to fail. Every pushed tag also runs the browser tests on SQLite.
 
-- Symfony 7.4 LTS new-stack kernel development and stabilisation
-- PHP 8.3 to 8.6 compatibility: every pull request installs a project on PHP 8.3, 8.4, 8.5 and 8.6 (SQLite and MariaDB) and checks the front page and the admin login
-- REST API v2, GraphQL, and JWT authentication on Symfony 7.4 LTS
-- Dependency upgrades across Composer and Yarn package ecosystems
-- Security patches and vulnerability triage
-- Documentation and developer experience improvements
+Active work on this line:
+
+- `exponential:install` in the se7enxweb 6.x packages, which this skeleton will run in place of `ibexa:install`
+- Exponential Layouts on Symfony 8, added to this line with its Symfony 8 release
+- 7x Synergy 8 and se7enxweb 6.x package updates, with security fixes as advisories are published
+- Documentation of the 6.x line
+
+Other lines:
+
+- [`5.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x): Exponential Platform DXP 5 (skeleton 2.0.0.x), Symfony 7.4 LTS, PHP 8.3 to 8.6. Maintained.
+- [`4.6`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/4.6): Exponential Platform DXP 4.6 (skeleton 0.0.0.x), Symfony 5.4 LTS, PHP 8.0 to 8.6. Maintained.
+- [exponential-platform-dxp-starter](https://github.com/se7enxweb/exponential-platform-dxp-starter): the ready-to-run built copy of a project, [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) for DXP v3.0 and [`main`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/main) for DXP 5.
 
 ---
 
