@@ -40,12 +40,9 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                # 8.4 joins once the 6.0 metapackage requires the forks that support it;
-                # the upstream 6.0 packages need PHP 8.5.
-                php: ['8.5', '8.6']
-                # SQLite needs exponential:install; the upstream 6.0 ibexa:install cannot create an
-                # SQLite database. SQLite joins once the 6.0 forks provide exponential:install.
-                database: [mariadb]
+                # The supported range is PHP 8.4 to 8.7.
+                php: ['8.4', '8.5', '8.6']
+                database: [sqlite, mariadb]
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
@@ -153,7 +150,7 @@ jobs:
                   if php bin/console list exponential 2>/dev/null | grep -q 'exponential:install'; then
                       php bin/console exponential:install --no-interaction exponential-oss
                   else
-                      # The 6.0 line installs with the upstream installer until the forks add exponential:install.
+                      # The 6.0 line installs with ibexa:install until the forks add exponential:install.
                       php bin/console ibexa:install --no-interaction
                   fi
 
