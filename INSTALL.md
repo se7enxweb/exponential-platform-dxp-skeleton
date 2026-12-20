@@ -273,7 +273,7 @@ Exponential Platform Layouts 2 (`se7enxweb/layouts-core` 2.0) needs **PHP 8.4 or
 `se7enxweb/exponential-platform-dxp` therefore does not require it. Instead, `composer create-project` runs
 `php bin/add-netgen-layouts`:
 
-- on **PHP 8.4 and later** it runs `composer require se7enxweb/layouts-core:2.0.x-dev`, so Layouts is part of the
+- on **PHP 8.4 and later** it runs `composer require se7enxweb/layouts-core:^2.0`, so Layouts is part of the
   project by default (Symfony Flex registers its bundles);
 - on **PHP 8.3** it adds nothing and says so; the project is complete without Layouts.
 
