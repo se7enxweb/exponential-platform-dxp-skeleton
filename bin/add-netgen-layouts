@@ -15,7 +15,7 @@
  * message says how to add it by hand (INSTALL.md, "Exponential Platform Layouts").
  */
 
-$packages = ['se7enxweb/layouts-core:2.0.x-dev'];
+$packages = ['se7enxweb/layouts-core:^2.0'];
 $root = dirname(__DIR__);
 
 if (getenv('EXP_WITHOUT_NETGEN_LAYOUTS')) {

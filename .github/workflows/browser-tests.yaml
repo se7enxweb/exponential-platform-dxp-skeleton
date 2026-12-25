@@ -25,4 +25,6 @@ jobs:
         uses: se7enxweb/gh-workflows/.github/workflows/browser-tests.yml@main
         with:
             project-version: ${{ github.ref_type == 'tag' && github.ref_name || inputs.project-version }}
+            # The CKEditor 5 build tools of the 5.x recipe (@ckeditor/ckeditor5-dev-utils 61) need Node.js 24.11 or later.
+            node-version: "24"
         secrets: inherit
