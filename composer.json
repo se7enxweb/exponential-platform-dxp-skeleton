@@ -166,7 +166,8 @@
     "scripts": {
         "auto-scripts": {
             "bin/console cache:clear": "php-script",
-            "bin/console assets:install --symlink --relative %PUBLIC_DIR%": "php-script"
+            "bin/console assets:install --symlink --relative %PUBLIC_DIR%": "php-script",
+            "bin/console bazinga:js-translation:dump %PUBLIC_DIR%/assets --merge-domains": "php-script"
         },
         "post-install-cmd": [
             "@auto-scripts"
