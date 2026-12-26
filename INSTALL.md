@@ -84,18 +84,18 @@
 
 ### Node.js & Yarn
 
-- [Node.js](https://nodejs.org/en/download/) **20 LTS** — managed via [nvm](https://github.com/nvm-sh/nvm) (recommended on all platforms)
-- [Yarn](https://classic.yarnpkg.com/en/docs/install) **1.22.x** — activated via [corepack](https://github.com/nodejs/corepack) `enable` after `nvm use 20`
-- Do not use Node.js 18 or 22 — only 20 LTS is tested and supported for this release
+- [Node.js](https://nodejs.org/en/download/) **24 LTS** (24.11 or later) — managed via [nvm](https://github.com/nvm-sh/nvm) (recommended on all platforms)
+- [Yarn](https://classic.yarnpkg.com/en/docs/install) **1.22.x** — activated via [corepack](https://github.com/nodejs/corepack) `enable` after `nvm use 24`
+- Use Node.js 24.11 or later: the CKEditor 5 build tools of this release (`@ckeditor/ckeditor5-dev-utils` 61) refuse older versions
 
-Installing nvm + Node.js 20 LTS (all UNIX / macOS / BSD / WSL):
+Installing nvm + Node.js 24 LTS (all UNIX / macOS / BSD / WSL):
 
 ```bash
 # Universal installer — works on Linux (all distros), macOS, BSD, WSL
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | bash
 source ~/.nvm/nvm.sh           # or restart your shell
-nvm install 20
-nvm use 20
+nvm install 24
+nvm use 24
 corepack enable                # activates Yarn 1.22.x
 ```
 
@@ -325,7 +325,7 @@ See Section 7.
 #### Step 5 — Build frontend assets
 
 ```bash
-source ~/.nvm/nvm.sh && nvm use 20
+source ~/.nvm/nvm.sh && nvm use 24
 yarn install
 yarn dev
 ```
@@ -334,8 +334,13 @@ yarn dev
 
 ```bash
 php bin/console assets:install --symlink --relative public
+php bin/console bazinga:js-translation:dump public/assets --merge-domains
+yarn ibexa-generate-tsconfig --use-relative-paths
 yarn ibexa:build
 ```
+
+`yarn ibexa-generate-tsconfig` writes `tsconfig.ibexa.json`, which `tsconfig.json` refers to; without it the
+Admin UI build stops with "TS18002: The 'files' list in config file 'tsconfig.json' is empty".
 
 #### Step 7 — Generate JWT keypair
 
@@ -791,10 +796,10 @@ chmod -R 775 var/ public/var/
 
 ## 8. Frontend Assets (Site CSS/JS)
 
-The project uses Webpack Encore + Yarn. Always activate Node.js 20 LTS first.
+The project uses Webpack Encore + Yarn. Always activate Node.js 24 LTS first.
 
 ```bash
-source ~/.nvm/nvm.sh && nvm use 20
+source ~/.nvm/nvm.sh && nvm use 24
 corepack enable    # activates yarn 1.22.22 as declared in package.json
 ```
 
@@ -1095,7 +1100,7 @@ php bin/console doctrine:migration:migrate --allow-no-migration --env=prod
 php bin/console assets:install --symlink --relative public --env=prod
 
 # 5. Rebuild Platform v5 Admin UI assets (if admin-ui bundle updated)
-source ~/.nvm/nvm.sh && nvm use 20 && yarn ibexa:build
+source ~/.nvm/nvm.sh && nvm use 24 && yarn ibexa:build
 
 # 6. Rebuild frontend site assets (if theme/JS/CSS changed)
 yarn build
@@ -2177,7 +2182,7 @@ php bin/console debug:config ibexa                         # dump full resolved 
 
 ```bash
 # ── Node version ───────────────────────────────────────────────────────────
-source ~/.nvm/nvm.sh && nvm use 20     # activate Node.js 20 LTS
+source ~/.nvm/nvm.sh && nvm use 24     # activate Node.js 24 LTS
 corepack enable                        # activates yarn 1.22.22
 
 # ── Package management ─────────────────────────────────────────────────────
