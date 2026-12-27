@@ -115,10 +115,17 @@ jobs:
                   done
                   docker exec exponential-db psql -h127.0.0.1 -Uexponential -tc 'SELECT version()' exponential
 
+            - name: Fill the Flex recipe cache
+              # Flex falls back to this copy when raw.githubusercontent.com does not answer.
+              run: |
+                  bash .gh-workflows/actions/exponential-browser-tests/fill-flex-cache.bash \
+                      package/composer.json "$(composer config --global --absolute cache-repo-dir)/flex"
+
             - name: Create the project (composer create-project)
               env:
                   DXP_BRANCH: ${{ inputs.dxp-branch }}
               run: |
+                  set -o pipefail
                   name=$(jq -r .name package/composer.json)
                   version=$(jq -r '(.extra["branch-alias"] // {}) | keys[0] // empty' package/composer.json)
                   if [ -z "$version" ]; then
@@ -134,19 +141,28 @@ jobs:
                       # from a checkout under the version the skeleton requires, so Symfony Flex picks the
                       # same recipe slot as for the published 6.0 line.
                       git clone --quiet --depth 1 --branch "$DXP_BRANCH" https://github.com/se7enxweb/exponential-platform-dxp.git "$GITHUB_WORKSPACE/dxp"
-                      composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-install
+                      composer create-project "$name" project "$version" --repository="$repo" --no-progress --no-install 2>&1 | tee -a "$RUNNER_TEMP/composer-install.log"
                       cd project
                       dxp_version=$(jq -r '.require["se7enxweb/exponential-platform-dxp"]' composer.json)
                       composer config repositories.dxp "$(jq -nc --arg url "$GITHUB_WORKSPACE/dxp" --arg v "$dxp_version" \
                           '{type: "path", url: $url, options: {symlink: false, versions: {"se7enxweb/exponential-platform-dxp": $v}}}')"
                       echo "Installing se7enxweb/exponential-platform-dxp ${DXP_BRANCH} as ${dxp_version}"
-                      composer install --no-progress
+                      composer install --no-progress 2>&1 | tee -a "$RUNNER_TEMP/composer-install.log"
                   else
-                      composer create-project "$name" project "$version" --repository="$repo" --no-progress
+                      composer create-project "$name" project "$version" --repository="$repo" --no-progress 2>&1 | tee -a "$RUNNER_TEMP/composer-install.log"
                       cd project
                   fi
                   composer show --self | head -n 12
                   composer show | grep -E '^(se7enxweb|ibexa|symfony/framework-bundle|doctrine/dbal|twig/twig)\b' || true
+
+            - name: Every recipe was downloaded
+              if: ${{ !cancelled() }}
+              # Flex only warns about a recipe it could not get and applies a generated one without files.
+              run: |
+                  if grep -sF 'Failed to download recipe' "$RUNNER_TEMP/composer-install.log"; then
+                      echo "::error::Recipes are missing, so the project is incomplete and cannot be tested."
+                      exit 1
+                  fi
 
             - name: Configure the environment
               working-directory: project
