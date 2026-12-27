@@ -108,8 +108,15 @@ jobs:
                   done
                   docker exec exponential-db psql -h127.0.0.1 -Uexponential -tc 'SELECT version()' exponential
 
+            - name: Fill the Flex recipe cache
+              # Flex falls back to this copy when raw.githubusercontent.com does not answer.
+              run: |
+                  bash .gh-workflows/actions/exponential-browser-tests/fill-flex-cache.bash \
+                      package/composer.json "$(composer config --global --absolute cache-repo-dir)/flex"
+
             - name: Create the project (composer create-project)
               run: |
+                  set -o pipefail
                   name=$(jq -r .name package/composer.json)
                   version=$(jq -r '(.extra["branch-alias"] // {}) | keys[0] // empty' package/composer.json)
                   if [ -z "$version" ]; then
@@ -120,10 +127,19 @@ jobs:
                   repo=$(jq -nc --arg url "$GITHUB_WORKSPACE/package" --arg n "$name" --arg v "$version" \
                          '{type: "path", url: $url, options: {symlink: false, versions: {($n): $v}}}')
                   echo "Creating ${name}:${version} from the checkout"
-                  composer create-project "$name" project "$version" --repository="$repo" --no-progress
+                  composer create-project "$name" project "$version" --repository="$repo" --no-progress 2>&1 | tee -a "$RUNNER_TEMP/composer-install.log"
                   cd project
                   composer show --self | head -n 12
                   composer show | grep -E '^(se7enxweb|ibexa|symfony/framework-bundle|doctrine/dbal|twig/twig)\b' || true
+
+            - name: Every recipe was downloaded
+              if: ${{ !cancelled() }}
+              # Flex only warns about a recipe it could not get and applies a generated one without files.
+              run: |
+                  if grep -sF 'Failed to download recipe' "$RUNNER_TEMP/composer-install.log"; then
+                      echo "::error::Recipes are missing, so the project is incomplete and cannot be tested."
+                      exit 1
+                  fi
 
             - name: Configure the environment
               working-directory: project
