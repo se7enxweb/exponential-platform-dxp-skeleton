@@ -18,8 +18,7 @@
         "se7enxweb/exponential-platform-dxp": "~6.0.0.1",
         "se7enxweb/synergy": "~8.2.4",
         "symfony/flex": "^2",
-        "symfony/runtime": "^8.1",
-        "se7enxweb/exponential-platform-custom-tags-bundle": "^6.0@dev"
+        "symfony/runtime": "^8.1"
     },
     "require-dev": {
         "symfony/debug-bundle": "^8.1",
@@ -75,7 +74,7 @@
             "allow-contrib": true,
             "require": "^8.1",
             "endpoint": [
-                "https://api.github.com/repos/ibexa/recipes/contents/index.json?ref=flex/main",
+                "https://raw.githubusercontent.com/ibexa/recipes/flex/main/index.json",
                 "https://raw.githubusercontent.com/se7enxweb/sevenx-recipes/master/index.json",
                 "flex://defaults"
             ],
