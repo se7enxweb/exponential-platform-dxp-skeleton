@@ -1,12 +1,13 @@
 # Custom Tags: die Custom-Tag-Bibliothek von Exponential Platform
 
-Exponential Platform DXP skeleton 6.x verwendet die Custom-Tag-Bibliothek von Exponential Platform,
+Exponential Platform DXP skeleton 6.x kann die Custom-Tag-Bibliothek von Exponential Platform,
 [`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle) auf ihrem Branch **6.x** (Symfony 8,
-PHP 8.4 oder neuer). Sie bringt fertige Rich-Text-Custom-Tags mit typisierten Attributen,
+PHP 8.4 oder neuer) verwenden. Sie bringt fertige Rich-Text-Custom-Tags mit typisierten Attributen,
 Verschachtelungsregeln, übersetzten Beschriftungen (Englisch und Deutsch) und barrierefreien Twig-Templates und
 schreibt die Rich-Text- (`ibexa_fieldtype_richtext`) und Online-Editor-Konfiguration dafür. Redakteure finden die Tags in der Custom-Tag-Gruppe der CKEditor-5-Werkzeugleiste.
 
-Dieses Projekt verlangt das Bundle (Symfony Flex registriert es beim Anlegen des Projekts); die Einstellungen stehen in `config/packages/exponential_platform_custom_tags.yaml`.
+Das Projekt enthält das Bundle nicht von Anfang an, weil es für diese Linie noch keine stabile Version gibt. Mit
+`composer require se7enxweb/exponential-platform-custom-tags-bundle:^6.0@dev` kommt es dazu. Symfony Flex registriert es; die Einstellungen stehen dann in `config/packages/exponential_platform_custom_tags.yaml`.
 
 ## Die Tags
 

@@ -465,7 +465,10 @@ Exponential Platform DXP is Open Source software released under the GNU GPL v2 o
 
 ## Custom tags
 
-Rich text custom tags come from the Exponential Platform custom tag library
-([`se7enxweb/exponential-platform-custom-tags-bundle`](https://github.com/se7enxweb/exponential-platform-custom-tags-bundle), branch 6.x): ready-made tags with typed
-attributes, nesting rules, English and German labels and accessible templates. See
+You can add the Exponential Platform custom tag library to your project. It brings ready-made tags for rich text with
+typed attributes, nesting rules, English and German labels and accessible templates:
+
+    composer require se7enxweb/exponential-platform-custom-tags-bundle:^6.0@dev
+
+It has no stable release for this line yet, so the project does not contain it by default. See
 [doc/custom-tags.md](doc/custom-tags.md) (Deutsch: [doc/ger-de/custom-tags.md](doc/ger-de/custom-tags.md)).
