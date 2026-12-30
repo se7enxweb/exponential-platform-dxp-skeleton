@@ -1,7 +1,7 @@
 {
     "name": "se7enxweb/exponential-platform-dxp-skeleton",
     "type": "project",
-    "license": "(GPL-2.0-or-later or proprietary)",
+    "license": "GPL-2.0-or-later",
     "description": "A project skeleton for installing 7x Exponential Platform DXP (Open Source) on 7x Synergy 7.4 (Symfony 7.4 LTS; PHP 8.3 to 8.7)",
     "require": {
         "php": "^8.3 || ^8.4 || ^8.5 || ^8.6 || ^8.7",
@@ -20,8 +20,7 @@
         "se7enxweb/rest": "^5.0.11.1",
         "se7enxweb/synergy": "~7.4.29",
         "symfony/flex": "^2",
-        "symfony/runtime": "^7.3",
-        "se7enxweb/exponential-platform-custom-tags-bundle": "^5.0@dev"
+        "symfony/runtime": "^7.3"
     },
     "require-dev": {
         "symfony/debug-bundle": "^7.3",
@@ -79,7 +78,7 @@
             "allow-contrib": true,
             "require": "^7.3",
             "endpoint": [
-                "https://api.github.com/repos/ibexa/recipes/contents/index.json?ref=flex/main",
+                "https://raw.githubusercontent.com/ibexa/recipes/flex/main/index.json",
                 "https://raw.githubusercontent.com/se7enxweb/sevenx-recipes/master/index.json",
                 "flex://defaults"
             ],
