@@ -1180,6 +1180,14 @@ does. Neither of them moves files. If your code uses this service, do this while
 3. If `.gitignore` does not contain `/var/`, add `/var/storage/flysystem/`.
 4. Run `php bin/console cache:clear --env=prod`.
 
+### Install the recipes again
+
+Before you install the recipes again with `composer recipes:install --force`, copy the `APP_SECRET` line from `.env.dev`
+to `.env.local`. Otherwise the line is removed and development uses a new secret: web tokens issued there before are no
+longer valid.
+
+Deutsch: [doc/ger-de/recipes-again.md](doc/ger-de/recipes-again.md)
+
 ### Update Node packages
 
 ```bash
