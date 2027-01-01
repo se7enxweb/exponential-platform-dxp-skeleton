@@ -298,6 +298,13 @@ jobs:
               working-directory: .gh-workflows/actions/exponential-browser-tests
               run: node smoke.mjs http://127.0.0.1:8000 /admin/login admin publish "$GITHUB_WORKSPACE/screenshots"
 
+            - name: Stored files survive a cache clear
+              working-directory: project
+              run: |
+                  mkdir -p .github/scripts
+                  cp "$GITHUB_WORKSPACE/package/.github/scripts/default_filesystem.php" .github/scripts/
+                  php .github/scripts/default_filesystem.php
+
             - name: Logs on failure
               if: failure()
               run: |
