@@ -421,6 +421,24 @@ JWT_PUBLIC_KEY=%kernel.project_dir%/config/jwt/public.pem
 JWT_PASSPHRASE=<random-64-char-hex-string>
 ```
 
+### Application secret for production
+
+Production has no `APP_SECRET` until you set one. Do this once, in the project folder, before the first start in
+production:
+
+```bash
+php -r 'echo PHP_EOL, "APP_SECRET=", bin2hex(random_bytes(16)), PHP_EOL;' >> .env.local
+php bin/console cache:clear --env=prod
+```
+
+The first command makes a new random value and adds it to `.env.local`. If the file already has an `APP_SECRET` line, the
+last one counts.
+
+Keep the value out of the repository. With several web servers, set the same value on all of them. Later, change it only
+on purpose: users who chose "remember me" then have to sign in again, and links signed with the old value stop working.
+
+Deutsch: [doc/ger-de/application-secret.md](doc/ger-de/application-secret.md)
+
 ### PostgreSQL (alternative to MySQL)
 
 ```bash
