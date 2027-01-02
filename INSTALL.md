@@ -368,15 +368,8 @@ APP_ENV=prod             # or dev
 APP_SECRET=<random-32-char-hex-string>
 
 # Database — MySQL / MariaDB
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=mariadb-10.11.0&charset=utf8mb4"
 
 # JWT (REST API authentication)
 JWT_SECRET_KEY=%kernel.project_dir%/config/jwt/private.pem
@@ -387,14 +380,7 @@ JWT_PASSPHRASE=<random-64-char-hex-string>
 ### PostgreSQL (alternative to MySQL)
 
 ```dotenv
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://your_db_user:your_db_password@127.0.0.1:5432/your_db_name?serverVersion=16&charset=utf8"
 ```
 
 ### SQLite (zero-config alternative — dev / testing)
@@ -1101,6 +1087,9 @@ All tools listed below are either:
 - free CLI utilities included with the database server packages.
 
 > **Before you start — backup everything.**
+> `$DATABASE_HOST`, `$DATABASE_NAME`, `$DATABASE_USER` and `$DATABASE_PASSWORD` in the commands of this guide stand for the
+> values of your own database. Put them in, or set the variables in your shell first.
+>
 > ```bash
 > # MySQL / MariaDB
 > mysqldump -u "$DATABASE_USER" -p"$DATABASE_PASSWORD" "$DATABASE_NAME" > backup_$(date +%Y%m%d).sql
@@ -1432,16 +1421,9 @@ mysql -u "$DATABASE_USER" -p"$DATABASE_PASSWORD" "$DATABASE_NAME" < /tmp/sqlite_
 #### After migrating — update .env.local
 
 ```dotenv
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=your_db_name
-DATABASE_USER=your_db_user
-DATABASE_PASSWORD=your_db_password
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0   # or MySQL version e.g. 8.0
-# Remove or comment out DATABASE_URL and MESSENGER_TRANSPORT_DSN=sync://
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://your_db_user:your_db_password@127.0.0.1:3306/your_db_name?serverVersion=mariadb-10.11.0&charset=utf8mb4"
+# Remove the DATABASE_URL line of SQLite and MESSENGER_TRANSPORT_DSN=sync://
 ```
 
 ---
@@ -1476,14 +1458,7 @@ pgloader handles:
 #### After migrating — update .env.local
 
 ```dotenv
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=exponential
-DATABASE_USER=pg_user
-DATABASE_PASSWORD=pg_pass
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://pg_user:pg_pass@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"
 # Remove DATABASE_URL=sqlite:// and MESSENGER_TRANSPORT_DSN=sync://
 ```
 
@@ -1544,14 +1519,7 @@ psql -U pg_user exponential \
 #### After migrating — update .env.local
 
 ```dotenv
-DATABASE_DRIVER=pdo_pgsql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=5432
-DATABASE_NAME=exponential
-DATABASE_USER=pg_user
-DATABASE_PASSWORD=pg_pass
-DATABASE_CHARSET=utf8
-DATABASE_VERSION=16
+DATABASE_URL="postgresql://pg_user:pg_pass@127.0.0.1:5432/exponential?serverVersion=16&charset=utf8"
 ```
 
 ---
@@ -1620,15 +1588,8 @@ SET GLOBAL local_infile = 1;
 #### After migrating — update .env.local
 
 ```dotenv
-DATABASE_DRIVER=pdo_mysql
-DATABASE_HOST=127.0.0.1
-DATABASE_PORT=3306
-DATABASE_NAME=target_db
-DATABASE_USER=db_user
-DATABASE_PASSWORD=db_pass
-DATABASE_CHARSET=utf8mb4
-DATABASE_COLLATION=utf8mb4_unicode_520_ci
-DATABASE_VERSION=mariadb-10.6.0
+# serverVersion: the version of your server, for example mariadb-10.11.0, or 8.0.32 for MySQL
+DATABASE_URL="mysql://db_user:db_pass@127.0.0.1:3306/target_db?serverVersion=mariadb-10.11.0&charset=utf8mb4"
 ```
 
 ---
